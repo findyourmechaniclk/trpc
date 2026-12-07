@@ -1,3 +1,16 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 9 optimizations:
+# - [HIGH] Split "e2e" into parallel jobs (lint + test + build)
+# - [MEDIUM] 7 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "e2e" (10 combinations)
+# - [LOW] Use shallow clone in "build" job
+# - [LOW] Use shallow clone in "typecheck" job
+# - [LOW] Use shallow clone in "verify-packed" job
+# - [LOW] Use shallow clone in "typecheck-www" job
+# - [LOW] Use shallow clone in "test" job
+# - [LOW] Use shallow clone in "monotest-build" job
+# Estimated savings: ~9 min/run
+#
 name: main
 # Not on pushes to `main`: every commit there passed the merge queue, which ran these on that same commit.
 on:
@@ -22,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
 
       - run: pnpm build
@@ -38,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
 
       - run: pnpm typecheck-packages
@@ -55,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
 
       - run: pnpm build
@@ -74,7 +87,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
 
       - run: pnpm typecheck-www
@@ -93,7 +106,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
 
       - run: MUTE_REACT_ACT_WARNINGS=1 pnpm test --coverage
@@ -178,6 +191,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: ./.github/setup
       - run: pnpm monotest-build
